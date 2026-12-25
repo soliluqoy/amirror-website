@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AMirror — Live Split-Screen Full-Stack Sandbox &amp; Visual Diff for AI Coding Agents</title>
+  <meta name="description" content="Watch local web apps live as AI edits, compare semantic visual & code diffs with 1-click Undo, auto-attach multiple UI targets to chat, and test UI + backend changes safely in an isolated shadow sandbox.">
+  <meta property="og:title" content="AMirror — Live Split-Screen Full-Stack Sandbox for AI Coding Agents">
+  <meta property="og:description" content="Zero-touch split sandbox, multi-target auto-attach, closed-loop Verify UI, and hosted Visual PR Evidence Cards for Antigravity, Codex, and Claude Code.">
+  <meta property="og:image" content="assets/videos/02-poster.png">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="" width="30" height="30">
+        <span>AMirror</span>
+        <span class="ver-pill">v0.5</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demos">Live Demos</a>
+        <a href="#playground">Try Splitter</a>
+        <a href="#features">Architecture</a>
+        <a href="#install">Quick Start</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn ghost" href="https://amirror-pr-cloud.solehudinthehu.workers.dev" target="_blank" rel="noreferrer">PR Cloud</a>
+        <a class="btn primary" href="https://github.com/soliluqoy/amirror" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Native MCP App for Antigravity, Codex Desktop, Claude Code &amp; Cursor
+      </div>
+      <h1>Stop letting AI edit your<br><span class="grad">live app blindly.</span></h1>
+      <p class="hero-sub">
+        <strong>AMirror</strong> pairs your local web app with a zero-touch <strong>full-stack shadow sandbox</strong>,
+        sub-second semantic visual &amp; code diffs, <strong>multi-target auto-attach</strong>, and <strong>1-click Undo</strong>—without ever touching your working files until you accept.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary lg" href="#demos">▶ Watch Feature Demos</a>
+        <a class="btn secondary lg" href="#install">Install in 5 Seconds</a>
+      </div>
+
+      <div class="cli-bar" role="region" aria-label="Quick install command">
+        <span class="cli-prompt">$</span>
+        <code id="heroCmd">git clone https://github.com/soliluqoy/amirror.git &amp;&amp; cd amirror &amp;&amp; npm i &amp;&amp; npm run build &amp;&amp; node scripts/amirror-cli.mjs init --host antigravity</code>
+        <button class="copy-btn" data-copy="heroCmd">Copy</button>
+      </div>
+
+      <div class="stack-strip" aria-label="Supported stacks and sandboxes">
+        <span>Works automatically with</span>
+        <div class="stack-pills">
+          <b>Vite</b><b>Next.js</b><b>Cloudflare Workers</b><b>Astro</b><b>SvelteKit</b><b>Node / Express</b><b>React · Vue · Svelte</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE VIDEO THEATER -->
+    <section id="demos" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Recorded Live · Zero Mockups</span>
+        <h2>See AMirror in Action</h2>
+        <p>Every video below is captured directly from AMirror's real MCP App side pane, zero-touch loopback proxy, and isolated shadow server.</p>
+      </div>
+
+      <div class="demo-tabs" role="tablist" aria-label="Feature demo videos">
+        <button class="demo-tab active" role="tab" aria-selected="true" data-demo="0">
+          <span class="tab-num">01</span>
+          <span>
+            <strong>Split Diff, Multi-Target &amp; Undo</strong>
+            <small>Auto-attach 3 elements to chat + 1-click revert</small>
+          </span>
+        </button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-demo="1">
+          <span class="tab-num">02</span>
+          <span>
+            <strong>Full-Stack Shadow Workbench</strong>
+            <small>Untouched left app vs isolated :memory: DB right</small>
+          </span>
+        </button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-demo="2">
+          <span class="tab-num">03</span>
+          <span>
+            <strong>Verify UI (100✓) &amp; PR Card</strong>
+            <small>Responsive audit + interactive PR slider</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="theater-shell">
+        <div class="theater-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="chrome-title" id="videoTitle">01 · Split Diff, Multi-Target Auto-Attach &amp; 1-Click Undo</div>
+          <div class="chrome-controls">
+            <button class="mini-btn" id="playToggle">⏸ Pause</button>
+            <button class="mini-btn" id="replayBtn">↻ Replay</button>
+            <button class="mini-btn" id="speedBtn">1.0×</button>
+            <button class="mini-btn" id="fsBtn">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <video id="demoVideo" playsinline autoplay muted loop controls poster="assets/videos/01-poster.png">
+            <source src="assets/videos/01-split-multitarget-undo.webm" type="video/webm">
+          </video>
+        </div>
+
+        <div class="theater-foot">
+          <p id="videoDesc">
+            AMirror auto-detects your running local server, renders a high-contrast Before/After Split view, lets you click or <code>+ Multi</code>-pin multiple elements across both sides of the divider (auto-syncing them straight into chat), inspect inline code diffs, and Undo in one click.
+          </p>
+          <div class="video-tags" id="videoTags">
+            <span>Auto-Watch</span><span>Multi-Target Pins</span><span>Auto-Attach to Chat</span><span>1-Click Undo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="thumb-grid">
+        <button class="thumb-card active" data-demo="0">
+          <div class="thumb-img-wrap">
+            <img src="assets/videos/01-poster.png" alt="Split Diff and Multi-Target Auto-Attach preview" loading="lazy">
+            <span class="play-badge">▶ Demo 01</span>
+          </div>
+          <div class="thumb-meta">
+            <strong>Split Diff &amp; Multi-Target Auto-Attach</strong>
+            <span>Pin ① ② ③ on canvas → auto-synced to Antigravity chat</span>
+          </div>
+        </button>
+        <button class="thumb-card" data-demo="1">
+          <div class="thumb-img-wrap">
+            <img src="assets/videos/02-poster.png" alt="Full-Stack Shadow Workbench preview" loading="lazy">
+            <span class="play-badge">▶ Demo 02</span>
+          </div>
+          <div class="thumb-meta">
+            <strong>Full-Stack Shadow Split Workbench</strong>
+            <span>Untouched original vs live :memory: DB + API Inspector</span>
+          </div>
+        </button>
+        <button class="thumb-card" data-demo="2">
+          <div class="thumb-img-wrap">
+            <img src="assets/videos/03-poster.png" alt="Verify UI and Interactive PR Evidence Card preview" loading="lazy">
+            <span class="play-badge">▶ Demo 03</span>
+          </div>
+          <div class="thumb-meta">
+            <strong>Closed-Loop Verify UI &amp; PR Evidence Card</strong>
+            <span>100✓ responsive audit + hosted Before/After PR slider</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SPLITTER PLAYGROUND -->
+    <section id="playground" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Try the UX Right Here</span>
+        <h2>Feel the Zero-Friction Review Loop</h2>
+        <p>Drag AMirror's classic high-contrast divider below—or click any numbered pin to simulate multi-target chat attachment.</p>
+      </div>
+
+      <div class="playground-card">
+        <div class="pg-top">
+          <div class="pg-left">
+            <span class="pg-pill live">● Watching</span>
+            <span class="pg-chip">#1 → #2</span>
+            <span class="pg-muted">pricing.js <em class="add">+5</em> <em class="del">-5</em></span>
+          </div>
+          <div class="pg-right">
+            <span class="pg-pill ok" id="pgChatPill">✦ AMirror: 2 targets synced to chat</span>
+          </div>
+        </div>
+
+        <div class="pg-stage" id="pgStage">
+          <!-- AFTER (underlying full width) -->
+          <div class="pg-layer pg-after">
+            <div class="mock-banner">Annual Billing Launch — Save 20% on Pro &amp; Team Plans</div>
+            <div class="mock-nav">
+              <b>Pulse<span>Pay</span></b>
+              <button class="mock-btn teal round pg-target" data-pin="3" data-label="Start Free Trial">Start Free Trial</button>
+            </div>
+            <div class="mock-body">
+              <h3 class="pg-target" data-pin="1" data-label="Hero Heading">Transparent Billing for AI Teams</h3>
+              <div class="mock-cards">
+                <div class="mcard"><span>Starter</span><b>$0</b><small>/mo</small></div>
+                <div class="mcard feat-teal pg-target selected" data-pin="2" data-label="Pro $15 Card"><span>Pro · Most Popular</span><b>$15</b><small>/mo</small><div class="mcta teal">Upgrade to Pro →</div></div>
+                <div class="mcard"><span>Team</span><b>$35</b><small>/seat</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BEFORE (clipped left half) -->
+          <div class="pg-layer pg-before" id="pgBeforeClip" style="clip-path: inset(0 50% 0 0);">
+            <div class="mock-nav">
+              <b>Pulse<span>Pay</span></b>
+              <button class="mock-btn dark">Sign In</button>
+            </div>
+            <div class="mock-body" style="padding-top: 44px;">
+              <h3>Simple Billing Plans</h3>
+              <div class="mock-cards">
+                <div class="mcard"><span>Starter</span><b>$0</b><small>/mo</small></div>
+                <div class="mcard feat-indigo"><span>Pro</span><b>$19</b><small>/mo</small><div class="mcta indigo">Select Pro</div></div>
+                <div class="mcard"><span>Team</span><b>$35</b><small>/seat</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classic AMirror High-Contrast Splitter -->
+          <div class="pg-divider" id="pgDivider" role="slider" tabindex="0" aria-label="Interactive before and after splitter" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" style="left: 50%;">
+            <span>‹ ›</span>
+          </div>
+        </div>
+
+        <div class="pg-dock">
+          <div class="pg-chips" id="pgChips">
+            <button class="pg-tchip active" data-toggle-pin="1"><b>1</b> Hero Heading</button>
+            <button class="pg-tchip active" data-toggle-pin="2"><b>2</b> Pro $15 Card</button>
+            <button class="pg-tchip" data-toggle-pin="3"><b>3</b> Start Free Trial</button>
+          </div>
+          <span class="pg-hint">Click chips to toggle multi-target context · Drag ‹ › to compare</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-PILLAR ARCHITECTURE / WHY AMIRROR -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Built Different</span>
+        <h2>Why Developers Switch to AMirror</h2>
+        <p>Other visual tools mutate your live files directly and hope nothing breaks. AMirror is engineered as a complete safety &amp; review layer.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="fcard">
+          <div class="ficon">⚡</div>
+          <h3>Zero-Touch Full-Stack Shadow Sandbox</h3>
+          <p>Runs proposed frontend &amp; backend edits in a disposable temp copy with a <code>node_modules</code> junction, ephemeral <code>:memory:</code> DB, WebSocket HMR proxy, and live <strong>API &amp; Error Inspector</strong>—zero helper files added to your repo.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="ficon">🎯</div>
+          <h3>Multi-Target Pins + Exact Fiber Mapping</h3>
+          <p>Click or <code>Shift+Click</code> up to 8 elements across either side of the split view. AMirror extracts React Fiber <code>_debugSource</code>, Vue <code>__file</code>, and Svelte <code>__svelte_meta</code> and auto-syncs targets straight into chat.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="ficon">⏪</div>
+          <h3>Sub-Second Visual + CAS Time-Machine</h3>
+          <p>Git-like SHA-256 content-addressed store + layout-shift-aware diff engine distinguishes moved sections from real edits, ignores live clocks/spinners, and powers true byte-identical <strong>1-click Undo / Redo</strong>.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="ficon">🛡️</div>
+          <h3>Fail-Closed OS Sandboxes &amp; PII Redaction</h3>
+          <p>Native <strong>Windows AppContainer</strong>, <strong>macOS Seatbelt</strong>, <strong>Linux Bubblewrap</strong>, and rootless <code>--network=none</code> Docker isolation. Scrubs passwords and <code>[data-vcr-private]</code> regions from PNGs and DOM before saving.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="ficon">✅</div>
+          <h3>Closed-Loop Agent Verify UI (<code>vcr_verify_ui</code>)</h3>
+          <p>Agents self-check Desktop &amp; Mobile viewports after editing—catching console errors, <code>4xx/5xx</code> network responses, horizontal overflow, broken images, and layout shifts before interrupting you.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="ficon">🔗</div>
+          <h3>1-Click Hosted Visual PR Evidence Cards</h3>
+          <p>Export a self-contained interactive Before/After HTML slider and GitHub PR Markdown summary—or publish live to <strong>AMirror PR Cloud</strong> (Cloudflare Workers + R2) in one click.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUICK INSTALL TABS -->
+    <section id="install" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Works Where You Already Code</span>
+        <h2>Install in Any MCP Coding Host</h2>
+        <p>One local engine, zero IDE lock-in. Auto-detects your running local dev server on open.</p>
+      </div>
+
+      <div class="install-box">
+        <div class="install-tabs" role="tablist">
+          <button class="itabs active" data-host="antigravity">Antigravity</button>
+          <button class="itabs" data-host="claude">Claude Code</button>
+          <button class="itabs" data-host="codex">Codex Desktop</button>
+          <button class="itabs" data-host="cursor">Cursor</button>
+          <button class="itabs" data-host="cli">CLI &amp; PR Cloud</button>
+        </div>
+
+        <div class="install-panel">
+          <pre><code id="installCode">git clone https://github.com/soliluqoy/amirror.git
+cd amirror
+npm install
+npm run build
+powershell -ExecutionPolicy Bypass -File scripts/install-antigravity.ps1</code></pre>
+          <button class="copy-btn abs" data-copy="installCode">Copy</button>
+        </div>
+        <p class="install-note" id="installNote">
+          Installs the native Antigravity Side Pane &amp; Sidebar MCP App, lifecycle hooks, and skill directly into <code>~/.gemini/config/plugins/amirror</code>. Pass <code>-NoHooks</code> for hook-free mode.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Transparent, BYO-Agent Pricing</span>
+        <h2>Free Locally. Built to Scale With Teams.</h2>
+        <p>Keep using your existing Antigravity, Claude Code, or Codex subscription—zero token markup, zero capture metering.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="pcard">
+          <div class="phead">
+            <h3>Community</h3>
+            <div class="pprice">$0<span>/forever</span></div>
+            <p>Everything you need to watch, compare, and undo local edits.</p>
+          </div>
+          <ul>
+            <li>✓ Native MCP Side Pane (Split, Side-by-side, Diff)</li>
+            <li>✓ Multi-target pins &amp; auto-attach to chat</li>
+            <li>✓ 1-click source &amp; visual Undo / Redo</li>
+            <li>✓ Local Visual PR Evidence Card export</li>
+            <li>✓ Open-source MIT core</li>
+          </ul>
+          <a class="btn secondary full" href="https://github.com/soliluqoy/amirror" target="_blank" rel="noreferrer">Get Started Free</a>
+        </article>
+
+        <article class="pcard featured">
+          <div class="pop-tag">Coming Soon · Pro</div>
+          <div class="phead">
+            <h3>AMirror Pro</h3>
+            <div class="pprice">$15<span>/month</span></div>
+            <p>For full-stack builders shipping fast with AI agents every day.</p>
+          </div>
+          <ul>
+            <li>✓ Everything in Community</li>
+            <li>✓ Universal Full-Stack Shadow Split Workbench</li>
+            <li>✓ Visual A/B/C Multi-Variant Arena</li>
+            <li>✓ Multi-viewport responsive blast-radius guard</li>
+            <li>✓ Unlimited permanent CAS history across repos</li>
+          </ul>
+          <a class="btn primary full" href="https://github.com/soliluqoy/amirror" target="_blank" rel="noreferrer">Star Repo for Early Access</a>
+        </article>
+
+        <article class="pcard">
+          <div class="phead">
+            <h3>Teams &amp; PR Cloud</h3>
+            <div class="pprice">$35<span>/seat/mo</span></div>
+            <p>Review AI-generated frontend &amp; full-stack PRs 3× faster.</p>
+          </div>
+          <ul>
+            <li>✓ Everything in Pro</li>
+            <li>✓ Hosted Cloudflare R2 Visual PR Review links</li>
+            <li>✓ Free viewer seats for PMs &amp; Designers</li>
+            <li>✓ Shared org privacy &amp; PII redaction policies</li>
+            <li>✓ Enterprise self-hosted R2/S3 &amp; signed sandboxes</li>
+          </ul>
+          <a class="btn secondary full" href="https://amirror-pr-cloud.solehudinthehu.workers.dev" target="_blank" rel="noreferrer">Explore PR Cloud ↗</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot-inner">
+      <div class="foot-brand">
+        <img src="assets/logo.svg" alt="" width="24" height="24">
+        <span><strong>AMirror</strong> · Live Split-Screen Full-Stack Sandbox &amp; Visual Diff</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/soliluqoy/amirror" target="_blank" rel="noreferrer">Core Repo</a>
+        <a href="https://github.com/soliluqoy/amirror-website" target="_blank" rel="noreferrer">Website Repo</a>
+        <a href="https://amirror-pr-cloud.solehudinthehu.workers.dev" target="_blank" rel="noreferrer">PR Cloud</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
